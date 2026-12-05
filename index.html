@@ -80,20 +80,8 @@ img{
 }
 
 /* =========================================================
-   SCROLL PROGRESS BAR & EXTRA ANIMATIONS
+   EXTRA ANIMATIONS
 ========================================================= */
-.page-scroll-progress{
-    position:fixed;
-    top:0;
-    left:0;
-    height:3px;
-    width:0%;
-    background:linear-gradient(90deg, var(--purple), var(--purple-glow));
-    z-index:1000010;
-    transition:width .12s linear;
-    box-shadow:0 0 10px rgba(192,77,255,.45);
-}
-
 @keyframes floatGentle{
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-6px); }
@@ -108,6 +96,12 @@ img{
 @keyframes cardEnter{
     from { opacity:0; transform: translateY(18px) scale(0.985); }
     to { opacity:1; transform: translateY(0) scale(1); }
+}
+
+@keyframes suiteBounce{
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-5px); }
+    65% { transform: translateY(-2px); }
 }
 
 .anim-float{
@@ -702,23 +696,6 @@ a.nav-contact:hover,
     box-shadow:0 0 20px rgba(184,77,255,.3);
 }
 
-.slider-progress{
-    position:absolute;
-    bottom:0;
-    left:0;
-    width:100%;
-    height:3px;
-    background:rgba(255,255,255,.12);
-    z-index:30;
-}
-
-#progressBar{
-    width:0;
-    height:100%;
-    background:#C04DFF;
-    box-shadow:0 0 12px #C04DFF;
-}
-
 /* =========================================================
    GLOBAL HEADINGS & LABELS
 ========================================================= */
@@ -833,14 +810,27 @@ h2{
     font-style:italic;
 }
 
+/* SINGLE-ROW AUTO-SLIDER FOR MISSION / VISION / ENGAGEMENT */
 .mvv-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
     gap:22px;
     margin-top:65px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    padding:6px 2px 12px;
+}
+
+.mvv-grid::-webkit-scrollbar{
+    display:none;
 }
 
 .mvv-card{
+    flex:0 0 calc((100% - 44px) / 3);
+    min-width:300px;
     background:#FAF8FC;
     border:1px solid rgba(117,37,181,.12);
     border-radius:16px;
@@ -920,7 +910,7 @@ h2{
 }
 
 /* =========================================================
-   SERVICES SECTION (7 DOMAINES)
+   SERVICES SECTION (7 DOMAINES - IMAGE + TITLE + SUITE BUTTON)
 ========================================================= */
 .services{
     padding:105px 0;
@@ -940,6 +930,7 @@ h2{
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:24px;
+    align-items:start;
 }
 
 .service{
@@ -999,7 +990,17 @@ h2{
 .service h3{
     font-size:19.5px;
     color:#332737;
-    margin-bottom:10px;
+    margin-bottom:14px;
+}
+
+.service-extra-details{
+    display:none;
+    animation:cardEnter .3s ease;
+    margin-bottom:14px;
+}
+
+.service.is-expanded .service-extra-details{
+    display:block;
 }
 
 .service p{
@@ -1010,8 +1011,7 @@ h2{
 
 .service-list{
     list-style:none;
-    margin-bottom:18px;
-    flex-grow:1;
+    margin-bottom:16px;
 }
 
 .service-list li{
@@ -1025,6 +1025,38 @@ h2{
     color:var(--purple);
     font-weight:800;
     margin-right:7px;
+}
+
+.service-suite-btn{
+    align-self:flex-start;
+    background:var(--purple-soft);
+    color:var(--purple-dark);
+    border:1px solid rgba(117,37,181,.22);
+    padding:9px 18px;
+    border-radius:24px;
+    font-size:12.5px;
+    font-weight:800;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    animation:suiteBounce 1.7s ease-in-out infinite;
+    transition:background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.service-suite-btn:hover,
+.service.is-expanded .service-suite-btn{
+    background:var(--purple);
+    color:white;
+    border-color:var(--purple);
+}
+
+.service-suite-btn svg{
+    transition:transform .25s ease;
+}
+
+.service.is-expanded .service-suite-btn svg{
+    transform:rotate(180deg);
 }
 
 .more{
@@ -1044,7 +1076,7 @@ h2{
 }
 
 /* =========================================================
-   HUB ECOSYSTEM & PUBLICS
+   HUB ECOSYSTEM & PUBLICS (SINGLE ROW + 2S AUTO SLIDER)
 ========================================================= */
 .hub{
     padding:105px 0;
@@ -1052,12 +1084,24 @@ h2{
 }
 
 .hub-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
     gap:24px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    padding:6px 2px 12px;
+}
+
+.hub-grid::-webkit-scrollbar{
+    display:none;
 }
 
 .hub-item{
+    flex:0 0 calc((100% - 24px) / 2);
+    min-width:340px;
     display:grid;
     grid-template-columns:62px 1fr;
     gap:20px;
@@ -1180,7 +1224,7 @@ h2{
 }
 
 /* =========================================================
-   ABOUT & FOUNDER SECTION (WITH VISIBLE FOUNDER PHOTO)
+   ABOUT & FOUNDER SECTION (PURPLE BACKGROUND FOR FOUNDER)
 ========================================================= */
 .about{
     padding:105px 0;
@@ -1232,11 +1276,22 @@ h2{
 
 .founder-box{
     margin-top:70px;
-    background:#FAF8FC;
-    border:1px solid rgba(117,37,181,.15);
+    background:
+        radial-gradient(circle at 90% 10%, rgba(192,77,255,.32), transparent 35%),
+        linear-gradient(135deg, #42105F 0%, #7525B5 100%);
+    border:1px solid rgba(255,255,255,.18);
     border-radius:22px;
     padding:34px;
-    box-shadow:0 12px 35px rgba(70,20,100,.06);
+    box-shadow:0 18px 45px rgba(66,16,95,.22);
+    color:white;
+}
+
+.founder-box .label{
+    color:#E4C4FA;
+}
+
+.founder-box .label:before{
+    background:#E4C4FA;
 }
 
 .founder-header{
@@ -1245,19 +1300,20 @@ h2{
     justify-content:space-between;
     align-items:center;
     gap:16px;
-    border-bottom:1px solid #EAE4F2;
+    border-bottom:1px solid rgba(255,255,255,.18);
     padding-bottom:18px;
     margin-bottom:24px;
 }
 
 .founder-header h3{
     font-size:26px;
-    color:var(--purple-dark);
+    color:white;
 }
 
 .founder-role-badge{
-    background:var(--purple-soft);
-    color:var(--purple-dark);
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.28);
+    color:white;
     font-weight:700;
     font-size:12px;
     padding:7px 14px;
@@ -1271,12 +1327,20 @@ h2{
     align-items:start;
 }
 
+.founder-box .text{
+    color:rgba(255,255,255,.9);
+}
+
+.founder-box .text strong{
+    color:#FFFFFF;
+}
+
 .founder-photo-card{
     background:white;
-    border:1px solid #E6DFEE;
+    border:2px solid rgba(255,255,255,.35);
     border-radius:18px;
     overflow:hidden;
-    box-shadow:0 10px 26px rgba(66,16,95,.08);
+    box-shadow:0 12px 30px rgba(24,6,38,.25);
 }
 
 .founder-photo-card img{
@@ -1305,14 +1369,15 @@ h2{
 }
 
 .founder-highlights{
-    background:white;
-    border:1px solid #ECE6F3;
+    background:rgba(255,255,255,.10);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.22);
     border-radius:16px;
     padding:20px;
 }
 
 .founder-highlights h4{
-    color:var(--purple-dark);
+    color:#FFFFFF;
     font-size:15px;
     margin-bottom:12px;
 }
@@ -1323,9 +1388,13 @@ h2{
 
 .founder-highlights li{
     font-size:13px;
-    color:#4E4656;
+    color:rgba(255,255,255,.9);
     padding:7px 0;
-    border-bottom:1px dashed #EFEAF5;
+    border-bottom:1px dashed rgba(255,255,255,.2);
+}
+
+.founder-highlights li strong{
+    color:#F3DCFF;
 }
 
 .founder-highlights li:last-child{
@@ -1333,18 +1402,27 @@ h2{
 }
 
 /* =========================================================
-   EVENTS, PARTNERS (SINGLE ROW + 2S SLIDER) & REFERENCES
+   EVENTS (SINGLE ROW SLIDER + VOIR TOUT BUTTON), PARTNERS & REFERENCES
 ========================================================= */
 .events-section{
     padding:105px 0;
     background:#F6F5F8;
 }
 
+.events-controls-bar{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    margin-bottom:24px;
+}
+
 .filter-tabs{
     display:flex;
     flex-wrap:wrap;
     gap:10px;
-    margin-bottom:28px;
+    margin-bottom:0;
 }
 
 .filter-tab-btn{
@@ -1366,10 +1444,69 @@ h2{
     border-color:var(--purple);
 }
 
+.events-view-all-btn{
+    padding:10px 20px;
+    border-radius:25px;
+    border:1px solid var(--purple);
+    background:var(--purple);
+    color:white;
+    font-size:12.5px;
+    font-weight:800;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    transition:.25s;
+    box-shadow:0 6px 18px rgba(117,37,181,.22);
+    white-space:nowrap;
+}
+
+.events-view-all-btn:hover{
+    background:var(--purple-dark);
+    border-color:var(--purple-dark);
+    transform:translateY(-2px);
+}
+
+.events-slider-wrap{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
 .events-grid{
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    gap:24px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    padding:8px 4px 18px;
+    width:100%;
+}
+
+.events-grid::-webkit-scrollbar{
+    display:none;
+}
+
+.events-grid .event-card{
+    flex:0 0 340px;
+}
+
+.events-grid.is-all-expanded{
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:24px;
+    overflow-x:visible;
+}
+
+.events-grid.is-all-expanded .event-card{
+    flex:none;
+}
+
+.events-slider-wrap.is-all-expanded .event-nav-arrow{
+    display:none;
 }
 
 .event-card{
@@ -3111,10 +3248,17 @@ footer li{
     .services-grid,
     .domain-grid,
     .footer-grid,
-    .mvv-grid,
-    .events-grid,
+    .events-grid.is-all-expanded,
     .platform-courses-grid{
         grid-template-columns:1fr 1fr;
+    }
+
+    .mvv-card{
+        flex:0 0 85%;
+    }
+
+    .hub-item{
+        flex:0 0 85%;
     }
 
     .values-strip,
@@ -3210,25 +3354,34 @@ footer li{
     }
 
     .services-grid,
-    .hub-grid,
     .domain-grid,
     .form-row,
     .footer-grid,
-    .mvv-grid,
     .values-strip,
-    .events-grid,
+    .events-grid.is-all-expanded,
     .references-grid,
     .platform-courses-grid{
         grid-template-columns:1fr;
     }
 
-    .pay-methods-tabs{
-        grid-template-columns:1fr;
+    .events-grid .event-card{
+        flex:0 0 280px;
+    }
+
+    .mvv-card{
+        flex:0 0 90%;
+        min-width:265px;
     }
 
     .hub-item{
+        flex:0 0 90%;
+        min-width:265px;
         grid-template-columns:1fr;
         padding:22px;
+    }
+
+    .pay-methods-tabs{
+        grid-template-columns:1fr;
     }
 
     .hub-item ul{
@@ -3312,9 +3465,6 @@ footer li{
 </head>
 
 <body>
-
-<!-- TOP SCROLL PROGRESS -->
-<div class="page-scroll-progress" id="pageScrollProgress"></div>
 
 <!-- TOASTS CONTAINER -->
 <div id="toastContainer" class="toast-container"></div>
@@ -3501,8 +3651,6 @@ footer li{
     <button class="slider-dot" data-slide="2"><span>03</span></button>
     <button class="slider-dot" data-slide="3"><span>04</span></button>
 </div>
-
-<div class="slider-progress"><div id="progressBar"></div></div>
 </section>
 
 
@@ -3537,7 +3685,7 @@ footer li{
     </div>
 </div>
 
-<!-- 2. MISSION, 3. VISION & 10. ENGAGEMENT -->
+<!-- 2. MISSION, 3. VISION & 10. ENGAGEMENT (SINGLE ROW + 2S AUTO SLIDER) -->
 <div class="mvv-grid reveal" id="mvvGrid">
     <div class="mvv-card">
         <h3>2. Notre Mission</h3>
@@ -3593,7 +3741,7 @@ footer li{
 </section>
 
 
-<!-- 6. NOS SERVICES (7 DOMAINES D'EXPERTISE) -->
+<!-- 6. NOS SERVICES (7 DOMAINES - IMAGE + TITRE + BOUTON SUITE ANIMÉ) -->
 <section class="services" id="services">
 <div class="container">
 
@@ -3612,16 +3760,22 @@ footer li{
     </div>
     <div class="service-content">
         <h3>Management et performance organisationnelle</h3>
-        <p>Accompagnement stratégique et opérationnel pour optimiser l’organisation et la performance.</p>
-        <ul class="service-list">
-            <li>Conseil en management et organisation</li>
-            <li>Accompagnement managérial et stratégique</li>
-            <li>Optimisation des processus et de la performance</li>
-            <li>Développement des compétences managériales</li>
-            <li>Accompagnement du changement et transformation organisationnelle</li>
-            <li>Amélioration de l’efficacité opérationnelle</li>
-        </ul>
-        <a onclick="navigateToHome('contact')" class="more">Demander un accompagnement →</a>
+        <div class="service-extra-details">
+            <p>Accompagnement stratégique et opérationnel pour optimiser l’organisation et la performance.</p>
+            <ul class="service-list">
+                <li>Conseil en management et organisation</li>
+                <li>Accompagnement managérial et stratégique</li>
+                <li>Optimisation des processus et de la performance</li>
+                <li>Développement des compétences managériales</li>
+                <li>Accompagnement du changement et transformation organisationnelle</li>
+                <li>Amélioration de l’efficacité opérationnelle</li>
+            </ul>
+            <a onclick="navigateToHome('contact')" class="more">Demander un accompagnement →</a>
+        </div>
+        <button type="button" class="service-suite-btn" onclick="toggleServiceDetails(this)">
+            <span>Suite</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
     </div>
 </div>
 
@@ -3632,16 +3786,22 @@ footer li{
     </div>
     <div class="service-content">
         <h3>Développement commercial et commerce international</h3>
-        <p>Déploiement commercial, sourcing international et ouverture de nouveaux marchés.</p>
-        <ul class="service-list">
-            <li>Conseil en stratégie commerciale et développement des marchés</li>
-            <li>Accompagnement au développement des activités</li>
-            <li>Représentation commerciale et développement de partenariats</li>
-            <li>Négociation commerciale et stratégique</li>
-            <li>Négoce et sourcing de matières premières</li>
-            <li>Accompagnement import-export & relations internationales</li>
-        </ul>
-        <a onclick="navigateToHome('contact')" class="more">Demander un accompagnement →</a>
+        <div class="service-extra-details">
+            <p>Déploiement commercial, sourcing international et ouverture de nouveaux marchés.</p>
+            <ul class="service-list">
+                <li>Conseil en stratégie commerciale et développement des marchés</li>
+                <li>Accompagnement au développement des activités</li>
+                <li>Représentation commerciale et développement de partenariats</li>
+                <li>Négociation commerciale et stratégique</li>
+                <li>Négoce et sourcing de matières premières</li>
+                <li>Accompagnement import-export & relations internationales</li>
+            </ul>
+            <a onclick="navigateToHome('contact')" class="more">Demander un accompagnement →</a>
+        </div>
+        <button type="button" class="service-suite-btn" onclick="toggleServiceDetails(this)">
+            <span>Suite</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
     </div>
 </div>
 
@@ -3652,16 +3812,22 @@ footer li{
     </div>
     <div class="service-content">
         <h3>Chimie industrielle, sécurité et sûreté des produits chimiques</h3>
-        <p>Expertise technique, maîtrise des risques et conformité réglementaire des substances chimiques.</p>
-        <ul class="service-list">
-            <li>Conseil et expertise en chimie industrielle</li>
-            <li>Accompagnement en sécurité et sûreté chimiques</li>
-            <li>Sensibilisation et formation à la sécurité chimique</li>
-            <li>Accompagnement à la maîtrise des risques chimiques</li>
-            <li>Réglementation et conformité des produits chimiques</li>
-            <li>Exigences transport, manipulation et gestion des substances</li>
-        </ul>
-        <a onclick="navigateToHome('contact')" class="more">Demander un accompagnement →</a>
+        <div class="service-extra-details">
+            <p>Expertise technique, maîtrise des risques et conformité réglementaire des substances chimiques.</p>
+            <ul class="service-list">
+                <li>Conseil et expertise en chimie industrielle</li>
+                <li>Accompagnement en sécurité et sûreté chimiques</li>
+                <li>Sensibilisation et formation à la sécurité chimique</li>
+                <li>Accompagnement à la maîtrise des risques chimiques</li>
+                <li>Réglementation et conformité des produits chimiques</li>
+                <li>Exigences transport, manipulation et gestion des substances</li>
+            </ul>
+            <a onclick="navigateToHome('contact')" class="more">Demander un accompagnement →</a>
+        </div>
+        <button type="button" class="service-suite-btn" onclick="toggleServiceDetails(this)">
+            <span>Suite</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
     </div>
 </div>
 
@@ -3672,16 +3838,22 @@ footer li{
     </div>
     <div class="service-content">
         <h3>Formation professionnelle et développement des compétences</h3>
-        <p>Ingénierie pédagogique, coaching et montée en compétences des talents.</p>
-        <ul class="service-list">
-            <li>Conception et ingénierie de formation</li>
-            <li>Formation professionnelle et accompagnement des équipes</li>
-            <li>Développement des soft skills et compétences comportementales</li>
-            <li>Formation en management, leadership et communication</li>
-            <li>Développement personnel, professionnel et employabilité</li>
-            <li>Coaching individuel et collectif</li>
-        </ul>
-        <a onclick="openFormationsPage()" class="more">Découvrir nos formations →</a>
+        <div class="service-extra-details">
+            <p>Ingénierie pédagogique, coaching et montée en compétences des talents.</p>
+            <ul class="service-list">
+                <li>Conception et ingénierie de formation</li>
+                <li>Formation professionnelle et accompagnement des équipes</li>
+                <li>Développement des soft skills et compétences comportementales</li>
+                <li>Formation en management, leadership et communication</li>
+                <li>Développement personnel, professionnel et employabilité</li>
+                <li>Coaching individuel et collectif</li>
+            </ul>
+            <a onclick="openFormationsPage()" class="more">Découvrir nos formations →</a>
+        </div>
+        <button type="button" class="service-suite-btn" onclick="toggleServiceDetails(this)">
+            <span>Suite</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
     </div>
 </div>
 
@@ -3692,16 +3864,22 @@ footer li{
     </div>
     <div class="service-content">
         <h3>Communication et ressources humaines</h3>
-        <p>Renforcement de la dynamique relationnelle, de la cohésion et de l’intelligence émotionnelle.</p>
-        <ul class="service-list">
-            <li>Communication interpersonnelle et professionnelle</li>
-            <li>Développement des compétences relationnelles</li>
-            <li>Amélioration de la relation et de l’expérience client</li>
-            <li>Accompagnement des équipes et cohésion collective</li>
-            <li>Intelligence émotionnelle et gestion des relations</li>
-            <li>Développement des compétences humaines et comportementales</li>
-        </ul>
-        <a onclick="navigateToHome('contact')" class="more">Demander un accompagnement →</a>
+        <div class="service-extra-details">
+            <p>Renforcement de la dynamique relationnelle, de la cohésion et de l’intelligence émotionnelle.</p>
+            <ul class="service-list">
+                <li>Communication interpersonnelle et professionnelle</li>
+                <li>Développement des compétences relationnelles</li>
+                <li>Amélioration de la relation et de l’expérience client</li>
+                <li>Accompagnement des équipes et cohésion collective</li>
+                <li>Intelligence émotionnelle et gestion des relations</li>
+                <li>Développement des compétences humaines et comportementales</li>
+            </ul>
+            <a onclick="navigateToHome('contact')" class="more">Demander un accompagnement →</a>
+        </div>
+        <button type="button" class="service-suite-btn" onclick="toggleServiceDetails(this)">
+            <span>Suite</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
     </div>
 </div>
 
@@ -3712,16 +3890,22 @@ footer li{
     </div>
     <div class="service-content">
         <h3>Entrepreneuriat, investissement et développement économique</h3>
-        <p>Structuration, valorisation des savoirs et création de valeur entrepreneuriale.</p>
-        <ul class="service-list">
-            <li>Accompagnement des projets entrepreneuriaux</li>
-            <li>Conseil en développement d’activités</li>
-            <li>Valorisation des compétences et monétisation des savoirs</li>
-            <li>Accompagnement à la structuration des projets</li>
-            <li>Développement des capacités entrepreneuriales</li>
-            <li>Création de valeur et opportunités d’affaires</li>
-        </ul>
-        <a onclick="navigateToHome('contact')" class="more">Demander un accompagnement →</a>
+        <div class="service-extra-details">
+            <p>Structuration, valorisation des savoirs et création de valeur entrepreneuriale.</p>
+            <ul class="service-list">
+                <li>Accompagnement des projets entrepreneuriaux</li>
+                <li>Conseil en développement d’activités</li>
+                <li>Valorisation des compétences et monétisation des savoirs</li>
+                <li>Accompagnement à la structuration des projets</li>
+                <li>Développement des capacités entrepreneuriales</li>
+                <li>Création de valeur et opportunités d’affaires</li>
+            </ul>
+            <a onclick="navigateToHome('contact')" class="more">Demander un accompagnement →</a>
+        </div>
+        <button type="button" class="service-suite-btn" onclick="toggleServiceDetails(this)">
+            <span>Suite</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
     </div>
 </div>
 
@@ -3732,15 +3916,21 @@ footer li{
     </div>
     <div class="service-content">
         <h3>Événementiel professionnel et scientifique</h3>
-        <p>Organisation complète d’événements, conférences, séminaires et rencontres d’experts.</p>
-        <ul class="service-list">
-            <li>Conception et organisation de rencontres professionnelles</li>
-            <li>Organisation de conférences, séminaires et ateliers</li>
-            <li>Animation de rencontres thématiques et scientifiques</li>
-            <li>Organisation d’événements de formation et de networking</li>
-            <li>Coordination d’intervenants et d’experts</li>
-        </ul>
-        <a onclick="navigateToHome('events')" class="more">Découvrir nos événements →</a>
+        <div class="service-extra-details">
+            <p>Organisation complète d’événements, conférences, séminaires et rencontres d’experts.</p>
+            <ul class="service-list">
+                <li>Conception et organisation de rencontres professionnelles</li>
+                <li>Organisation de conférences, séminaires et ateliers</li>
+                <li>Animation de rencontres thématiques et scientifiques</li>
+                <li>Organisation d’événements de formation et de networking</li>
+                <li>Coordination d’intervenants et d’experts</li>
+            </ul>
+            <a onclick="navigateToHome('events')" class="more">Découvrir nos événements →</a>
+        </div>
+        <button type="button" class="service-suite-btn" onclick="toggleServiceDetails(this)">
+            <span>Suite</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
     </div>
 </div>
 
@@ -3773,7 +3963,7 @@ footer li{
 </section>
 
 
-<!-- 7. UNIVERS DE FORMATION & APPROCHE PÉDAGOGIQUE -->
+<!-- 7. UNIVERS DE FORMATION & APPROCHE PÉDAGOGIQUE (SINGLE ROW + 2S AUTO SLIDER) -->
 <section class="hub" id="hub">
 <div class="container">
 
@@ -3783,7 +3973,7 @@ footer li{
     <p data-i18n="hub_subtitle">Nos formations privilégient l’apprentissage actif et la mise en pratique afin de transformer chaque apprentissage en compétence concrète et mobilisable.</p>
 </div>
 
-<div class="hub-grid">
+<div class="hub-grid" id="hubGrid">
 
 <div class="hub-item reveal">
     <div class="hub-number">A</div>
@@ -3905,7 +4095,7 @@ footer li{
 </section>
 
 
-<!-- 1 & 5. À PROPOS & NOTRE FONDATRICE (LYNDA AHMED BGD) -->
+<!-- 1 & 5. À PROPOS & NOTRE FONDATRICE (PURPLE BACKGROUND) -->
 <section class="about" id="about">
 <div class="container">
 
@@ -3981,101 +4171,115 @@ footer li{
 </section>
 
 
-<!-- RUBRIQUE 1 : NOS ÉVÉNEMENTS — EN IMAGES -->
+<!-- RUBRIQUE 1 : NOS ÉVÉNEMENTS (SINGLE ROW SLIDER + VOIR TOUT) -->
 <section class="events-section" id="events">
 <div class="container">
 
 <div class="heading reveal">
-    <div class="label">1. Nos Événements — En images</div>
-    <h2>Nos événements en images</h2>
+    <div class="label">1. Nos Événements</div>
+    <h2>Nos événements</h2>
     <p>
-        Découvrez les moments forts de nos activités : formations, ateliers pratiques, conférences, séminaires, rencontres professionnelles et événements de networking. À travers ces images, partageons les expériences, les échanges et les réussites qui illustrent notre engagement en faveur du développement des compétences et de l'intelligence collective.
+        Découvrez les moments forts de nos activités : formations, ateliers pratiques, conférences, séminaires, rencontres professionnelles et événements de networking. Partageons les expériences, les échanges et les réussites qui illustrent notre engagement en faveur du développement des compétences et de l'intelligence collective.
     </p>
 </div>
 
-<div class="filter-tabs reveal" id="eventsFilterTabs">
-    <button type="button" class="filter-tab-btn active" data-event-filter="all" onclick="filterEvents('all', this)">Tous les événements</button>
-    <button type="button" class="filter-tab-btn" data-event-filter="Ateliers et formations" onclick="filterEvents('Ateliers et formations', this)">Ateliers et formations</button>
-    <button type="button" class="filter-tab-btn" data-event-filter="Conférences et séminaires" onclick="filterEvents('Conférences et séminaires', this)">Conférences et séminaires</button>
-    <button type="button" class="filter-tab-btn" data-event-filter="Événements professionnels et scientifiques" onclick="filterEvents('Événements professionnels et scientifiques', this)">Événements professionnels et scientifiques</button>
-    <button type="button" class="filter-tab-btn" data-event-filter="Rencontres et networking" onclick="filterEvents('Rencontres et networking', this)">Rencontres et networking</button>
+<div class="events-controls-bar reveal">
+    <div class="filter-tabs" id="eventsFilterTabs">
+        <button type="button" class="filter-tab-btn active" data-event-filter="all" onclick="filterEvents('all', this)">Tous les événements</button>
+        <button type="button" class="filter-tab-btn" data-event-filter="Ateliers et formations" onclick="filterEvents('Ateliers et formations', this)">Ateliers et formations</button>
+        <button type="button" class="filter-tab-btn" data-event-filter="Conférences et séminaires" onclick="filterEvents('Conférences et séminaires', this)">Conférences et séminaires</button>
+        <button type="button" class="filter-tab-btn" data-event-filter="Événements professionnels et scientifiques" onclick="filterEvents('Événements professionnels et scientifiques', this)">Événements professionnels et scientifiques</button>
+        <button type="button" class="filter-tab-btn" data-event-filter="Rencontres et networking" onclick="filterEvents('Rencontres et networking', this)">Rencontres et networking</button>
+    </div>
+
+    <button type="button" class="events-view-all-btn" id="eventsViewAllBtn" onclick="toggleAllEventsView()">
+        <span>Voir tout</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    </button>
 </div>
 
-<div class="events-grid reveal" id="eventsGrid">
+<div class="events-slider-wrap reveal" id="eventsSliderWrap">
+    <button type="button" class="partner-nav-arrow event-nav-arrow" aria-label="Événement précédent" onclick="slideEventsRow(-364)">&#10094;</button>
 
-    <div class="event-card" data-category="Ateliers et formations" data-date="2026-11-29">
-        <div class="event-media">
-            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80" alt="Atelier Gestion du Temps et Leadership">
-            <span class="event-date-tag">29 Nov 2026</span>
-            <span class="event-cat-tag">Ateliers et formations</span>
+    <div class="events-grid" id="eventsGrid">
+
+        <div class="event-card" data-category="Ateliers et formations" data-date="2026-11-29">
+            <div class="event-media">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80" alt="Atelier Gestion du Temps et Leadership">
+                <span class="event-date-tag">29 Nov 2026</span>
+                <span class="event-cat-tag">Ateliers et formations</span>
+            </div>
+            <div class="event-body">
+                <h3>Atelier Pratique : Gestion du Temps, Priorités & Leadership</h3>
+                <p>Session interactive dédiée à l’organisation personnelle, la prise d’initiative et l’efficacité collective.</p>
+            </div>
         </div>
-        <div class="event-body">
-            <h3>Atelier Pratique : Gestion du Temps, Priorités & Leadership</h3>
-            <p>Session interactive dédiée à l’organisation personnelle, la prise d’initiative et l’efficacité collective.</p>
+
+        <div class="event-card" data-category="Conférences et séminaires" data-date="2026-09-18">
+            <div class="event-media">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80" alt="Conférence Soft Skills et Performance">
+                <span class="event-date-tag">18 Sep 2026</span>
+                <span class="event-cat-tag">Conférences et séminaires</span>
+            </div>
+            <div class="event-body">
+                <h3>Conférence : Les Soft Skills au Cœur de la Transformation</h3>
+                <p>Échanges autour de l’intelligence émotionnelle, de la communication stratégique et du développement des talents.</p>
+            </div>
         </div>
+
+        <div class="event-card" data-category="Événements professionnels et scientifiques" data-date="2026-06-14">
+            <div class="event-media">
+                <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=700&q=80" alt="Rencontre Chimie Industrielle et Sécurité">
+                <span class="event-date-tag">14 Juin 2026</span>
+                <span class="event-cat-tag">Événements professionnels et scientifiques</span>
+            </div>
+            <div class="event-body">
+                <h3>Journée Technique : Sécurité, Sûreté & Réglementation Chimique</h3>
+                <p>Rencontre d’experts et d’ingénieurs sur la maîtrise des risques chimiques et l’excellence opérationnelle.</p>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="Rencontres et networking" data-date="2026-04-22">
+            <div class="event-media">
+                <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80" alt="Networking Entrepreneurs et Dirigeants">
+                <span class="event-date-tag">22 Avr 2026</span>
+                <span class="event-cat-tag">Rencontres et networking</span>
+            </div>
+            <div class="event-body">
+                <h3>Rencontre B2B : Commerce International & Synergies d’Entreprises</h3>
+                <p>Mise en relation entre entrepreneurs, porteurs de projets et décideurs autour d’opportunités durables.</p>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="Ateliers et formations" data-date="2026-02-11">
+            <div class="event-media">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80" alt="Atelier Mind Mapping et Vision Board">
+                <span class="event-date-tag">11 Fév 2026</span>
+                <span class="event-cat-tag">Ateliers et formations</span>
+            </div>
+            <div class="event-body">
+                <h3>Atelier Mind Mapping & Structuration des Objectifs</h3>
+                <p>Méthodes visuelles pour structurer ses idées, stimuler la créativité et bâtir des plans d’action clairs.</p>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="Conférences et séminaires" data-date="2025-11-20">
+            <div class="event-media">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=80" alt="Séminaire Entrepreneuriat et Innovation">
+                <span class="event-date-tag">20 Nov 2025</span>
+                <span class="event-cat-tag">Conférences et séminaires</span>
+            </div>
+            <div class="event-body">
+                <h3>Séminaire : Entrepreneuriat, Innovation & Valorisation des Savoirs</h3>
+                <p>Partage d’expériences sur la structuration des projets et l’accompagnement de la croissance.</p>
+            </div>
+        </div>
+
     </div>
 
-    <div class="event-card" data-category="Conférences et séminaires" data-date="2026-09-18">
-        <div class="event-media">
-            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80" alt="Conférence Soft Skills et Performance">
-            <span class="event-date-tag">18 Sep 2026</span>
-            <span class="event-cat-tag">Conférences et séminaires</span>
-        </div>
-        <div class="event-body">
-            <h3>Conférence : Les Soft Skills au Cœur de la Transformation</h3>
-            <p>Échanges autour de l’intelligence émotionnelle, de la communication stratégique et du développement des talents.</p>
-        </div>
-    </div>
-
-    <div class="event-card" data-category="Événements professionnels et scientifiques" data-date="2026-06-14">
-        <div class="event-media">
-            <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=700&q=80" alt="Rencontre Chimie Industrielle et Sécurité">
-            <span class="event-date-tag">14 Juin 2026</span>
-            <span class="event-cat-tag">Événements professionnels et scientifiques</span>
-        </div>
-        <div class="event-body">
-            <h3>Journée Technique : Sécurité, Sûreté & Réglementation Chimique</h3>
-            <p>Rencontre d’experts et d’ingénieurs sur la maîtrise des risques chimiques et l’excellence opérationnelle.</p>
-        </div>
-    </div>
-
-    <div class="event-card" data-category="Rencontres et networking" data-date="2026-04-22">
-        <div class="event-media">
-            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80" alt="Networking Entrepreneurs et Dirigeants">
-            <span class="event-date-tag">22 Avr 2026</span>
-            <span class="event-cat-tag">Rencontres et networking</span>
-        </div>
-        <div class="event-body">
-            <h3>Rencontre B2B : Commerce International & Synergies d’Entreprises</h3>
-            <p>Mise en relation entre entrepreneurs, porteurs de projets et décideurs autour d’opportunités durables.</p>
-        </div>
-    </div>
-
-    <div class="event-card" data-category="Ateliers et formations" data-date="2026-02-11">
-        <div class="event-media">
-            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80" alt="Atelier Mind Mapping et Vision Board">
-            <span class="event-date-tag">11 Fév 2026</span>
-            <span class="event-cat-tag">Ateliers et formations</span>
-        </div>
-        <div class="event-body">
-            <h3>Atelier Mind Mapping & Structuration des Objectifs</h3>
-            <p>Méthodes visuelles pour structurer ses idées, stimuler la créativité et bâtir des plans d’action clairs.</p>
-        </div>
-    </div>
-
-    <div class="event-card" data-category="Conférences et séminaires" data-date="2025-11-20">
-        <div class="event-media">
-            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=80" alt="Séminaire Entrepreneuriat et Innovation">
-            <span class="event-date-tag">20 Nov 2025</span>
-            <span class="event-cat-tag">Conférences et séminaires</span>
-        </div>
-        <div class="event-body">
-            <h3>Séminaire : Entrepreneuriat, Innovation & Valorisation des Savoirs</h3>
-            <p>Partage d’expériences sur la structuration des projets et l’accompagnement de la croissance.</p>
-        </div>
-    </div>
-
+    <button type="button" class="partner-nav-arrow event-nav-arrow" aria-label="Événement suivant" onclick="slideEventsRow(364)">&#10095;</button>
 </div>
+
 </div>
 </section>
 
@@ -4828,6 +5032,17 @@ document.querySelectorAll(".lang-btn").forEach(btn => {
 
 setLanguage(currentLang);
 
+/* TOGGLE SERVICE CARD SUITE DETAILS */
+window.toggleServiceDetails = function(btnEl){
+    const card = btnEl?.closest(".service");
+    if(!card) return;
+    const expanded = card.classList.toggle("is-expanded");
+    const labelSpan = btnEl.querySelector("span");
+    if(labelSpan){
+        labelSpan.textContent = expanded ? "Réduire" : "Suite";
+    }
+};
+
 /* MODERN CUSTOM DROPDOWN */
 window.toggleModernServiceMenu = function(e){
     if(e) e.stopPropagation();
@@ -4857,9 +5072,8 @@ document.addEventListener("click", (e) => {
     }
 });
 
-/* HEADER SCROLL & TOP PROGRESS */
+/* HEADER SCROLL */
 const header = document.getElementById("header");
-const scrollProgressEl = document.getElementById("pageScrollProgress");
 
 window.addEventListener("scroll", () => {
     if(window.scrollY > 40){
@@ -4867,11 +5081,42 @@ window.addEventListener("scroll", () => {
     }else{
         header.classList.remove("scrolled");
     }
-
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-    if(scrollProgressEl) scrollProgressEl.style.width = pct + "%";
 });
+
+/* AUTO-SLIDER EVERY 2 SECONDS FOR MISSION/VISION/ENGAGEMENT & HUB UNIVERS */
+function initContinuousAutoSlider(trackId, cardSelector, intervalMs = 2000){
+    const track = document.getElementById(trackId);
+    if(!track) return;
+
+    let paused = false;
+    track.addEventListener("mouseenter", () => { paused = true; });
+    track.addEventListener("mouseleave", () => { paused = false; });
+    track.addEventListener("touchstart", () => { paused = true; }, { passive: true });
+    track.addEventListener("touchend", () => {
+        setTimeout(() => { paused = false; }, 1200);
+    }, { passive: true });
+
+    setInterval(() => {
+        if(paused || document.hidden) return;
+        const firstCard = track.querySelector(cardSelector);
+        if(!firstCard) return;
+
+        const gap = parseFloat(window.getComputedStyle(track).gap) || 22;
+        const step = firstCard.offsetWidth + gap;
+        const maxScroll = track.scrollWidth - track.clientWidth;
+
+        if(maxScroll <= 4) return;
+
+        if(track.scrollLeft >= maxScroll - 6){
+            track.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+            track.scrollBy({ left: step, behavior: "smooth" });
+        }
+    }, intervalMs);
+}
+
+initContinuousAutoSlider("mvvGrid", ".mvv-card", 2000);
+initContinuousAutoSlider("hubGrid", ".hub-item", 2000);
 
 /* MOBILE MENU */
 const nav = document.getElementById("navLinks");
@@ -4984,7 +5229,34 @@ window.addEventListener("popstate", () => {
 
 window.__extractFormationSlugFromLocation = extractFormationSlugFromLocation;
 
-/* EVENTS FILTER BY CATEGORY & DATE */
+/* EVENTS SINGLE-ROW SLIDER, FILTER & VOIR TOUT */
+window.slideEventsRow = function(delta){
+    const row = document.getElementById("eventsGrid");
+    if(!row || row.classList.contains("is-all-expanded")) return;
+    if(delta < 0 && row.scrollLeft <= 2){
+        row.scrollLeft = row.scrollWidth;
+    } else if(delta > 0 && row.scrollLeft + row.clientWidth >= row.scrollWidth - 2){
+        row.scrollLeft = 0;
+    } else {
+        row.scrollBy({ left: delta, behavior: "smooth" });
+    }
+};
+
+window.toggleAllEventsView = function(){
+    const grid = document.getElementById("eventsGrid");
+    const wrap = document.getElementById("eventsSliderWrap");
+    const btn = document.getElementById("eventsViewAllBtn");
+    if(!grid || !wrap || !btn) return;
+
+    const expanded = grid.classList.toggle("is-all-expanded");
+    wrap.classList.toggle("is-all-expanded", expanded);
+
+    const labelSpan = btn.querySelector("span");
+    if(labelSpan){
+        labelSpan.textContent = expanded ? "Mode slider" : "Voir tout";
+    }
+};
+
 window.filterEvents = function(category, btnEl){
     document.querySelectorAll("#eventsFilterTabs .filter-tab-btn").forEach(b => b.classList.remove("active"));
     if(btnEl) btnEl.classList.add("active");
@@ -4998,6 +5270,7 @@ window.filterEvents = function(category, btnEl){
         card.style.display = match ? "block" : "none";
         grid.appendChild(card);
     });
+    if(grid) grid.scrollLeft = 0;
 };
 
 /* HERO SLIDER SCRIPT */
@@ -5005,11 +5278,9 @@ const slides = document.querySelectorAll(".slide");
 const dots = document.querySelectorAll(".slider-dot");
 const nextButton = document.getElementById("nextSlide");
 const prevButton = document.getElementById("prevSlide");
-const progressBar = document.getElementById("progressBar");
 
 let currentSlide = 0;
 let slideTimer;
-let progressTimer;
 const slideDuration = 5000;
 
 function showSlide(index){
@@ -5025,8 +5296,6 @@ function showSlide(index){
     dots.forEach((dot,i) => {
         dot.classList.toggle("active", i === currentSlide);
     });
-
-    startProgress();
 }
 
 function nextSlide(){ showSlide(currentSlide + 1); }
@@ -5035,18 +5304,6 @@ function previousSlide(){ showSlide(currentSlide - 1); }
 function resetTimer(){
     clearInterval(slideTimer);
     slideTimer = setInterval(nextSlide, slideDuration);
-}
-
-function startProgress(){
-    clearInterval(progressTimer);
-    progressBar.style.transition = "none";
-    progressBar.style.width = "0%";
-    requestAnimationFrame(()=>{
-        requestAnimationFrame(()=>{
-            progressBar.style.transition = `width ${slideDuration}ms linear`;
-            progressBar.style.width = "100%";
-        });
-    });
 }
 
 nextButton.addEventListener("click",()=>{ nextSlide(); resetTimer(); });
